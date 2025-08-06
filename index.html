@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyGig - Student Freelance Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-3d-elements">
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+        <div class="bg-shape shape-3"></div>
+        <div class="bg-shape shape-4"></div>
+        <div class="bg-shape shape-5"></div>
+    </div>
+    <!-- 3D Background Elements -->
+    <div class="background-3d-elements">
+        <div class="bg-element element-1"></div>
+        <div class="bg-element element-2"></div>
+        <div class="bg-element element-3"></div>
+        <div class="bg-element element-4"></div>
+        <div class="bg-element element-5"></div>
+        <div class="bg-element element-6"></div>
+    </div>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-3d">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <span class="logo-text">StudyGig</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                    <a href="#jobs" class="nav-link">Jobs</a>
+                    <a href="#courses" class="nav-link">Courses</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-secondary" onclick="openModal('loginModal')">Login</button>
+                <button class="btn-primary" onclick="openModal('signupModal')">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Earn Money</span><br>
+                    While You Study
+                </h1>
+                <p class="hero-subtitle">
+                    Connect with employers, showcase your skills, and earn money as a student.
+                    Secure, encrypted, and designed for the next generation.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary btn-large" onclick="openModal('signupModal')">
+                        <i class="fas fa-rocket"></i>
+                        Get Started
+                    </button>
+                    <button class="btn-secondary btn-large" onclick="scrollToSection('jobs')">
+                        <i class="fas fa-search"></i>
+                        Browse Jobs
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-3d">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Web Development</h3>
+                        <p>₹25/hour</p>
+                        <div class="card-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jobs Section -->
+    <section id="jobs" class="jobs-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Available Opportunities</h2>
+                <p class="section-subtitle">Find the perfect gig that matches your skills</p>
+            </div>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-category="all">All</button>
+                    <button class="filter-btn" data-category="development">Development</button>
+                    <button class="filter-btn" data-category="design">Design</button>
+                    <button class="filter-btn" data-category="writing">Writing</button>
+                    <button class="filter-btn" data-category="tutoring">Tutoring</button>
+                    <button class="filter-btn" data-category="other">Other</button>
+                </div>
+                <button class="btn-primary" onclick="openModal('postJobModal')">
+                    Post a Job
+                </button>
+            </div>
+
+            <div class="jobs-grid" id="jobsGrid">
+                <!-- Jobs will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Educational Courses Section -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Free Educational Courses</h2>
+                <p class="section-subtitle">Enhance your skills with curated free courses from top platforms</p>
+            </div>
+            
+            <div class="course-search">
+                <div class="search-container">
+                    <select id="courseField" class="course-field-select">
+                        <option value="">Select Course Field</option>
+                        <option value="programming">Programming & Development</option>
+                        <option value="design">Design & UI/UX</option>
+                        <option value="data-science">Data Science & Analytics</option>
+                        <option value="business">Business & Marketing</option>
+                        <option value="mathematics">Mathematics</option>
+                        <option value="science">Science & Engineering</option>
+                        <option value="language">Languages</option>
+                        <option value="arts">Arts & Humanities</option>
+                        <option value="health">Health & Medicine</option>
+                        <option value="finance">Finance & Economics</option>
+                    </select>
+                    <button class="btn-primary search-btn" onclick="searchCourses()">
+                        <i class="fas fa-search"></i>
+                        Search Courses
+                    </button>
+                </div>
+            </div>
+
+            <div class="courses-results" id="coursesResults">
+                <div class="no-selection">
+                    <i class="fas fa-graduation-cap"></i>
+                    <p>Select a field above to discover free educational courses</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About StudyGig</h2>
+                <p class="section-subtitle">Built for students, by students</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p>My name is <strong>K.Jaswanth Swaroop Krishna</strong>, and I'm a Computer Science Major student with a deep-rooted passion for empowering the student community. I am the founder of this project—a platform built for students, by students.</p>
+                    
+                    <p>This is more than just a website. It's a vision I brought to life after countless nights of ideating, designing, and refining. I poured my heart into this initiative because I truly believe that students deserve a dedicated space where their skills are valued, their talents are showcased, and their potential is unlocked.</p>
+                    
+                    <p>Our platform is a freelance ecosystem tailored for students—a place where you're not just a learner, but also a contributor. Here, students can <strong>hire and be hired</strong>, offering services or getting projects done by peers who understand the student hustle better than anyone else.</p>
+                    
+                    <p>But it doesn't stop there. Recognizing the power of continuous learning, we've also built a dedicated <strong>Education section</strong> that curates the best free certification courses from top institutions and companies. You can explore fields that interest you, and we'll deliver handpicked learning opportunities— <strong>all in one click</strong>.</p>
+                    
+                    <p>This platform wouldn't have been possible without the intelligent use of AI. From content curation to design automation, I've leveraged <strong>multiple AI tools</strong> to make this idea a reality—efficiently and meaningfully.</p>
+                    
+                    <p>We're just getting started. This is a growing community of dreamers, doers, and learners. Whether you're here to work, hire, or learn— <strong>welcome home</strong>.</p>
+                </div>
+                
+                <div class="about-animation">
+
+                    <div class="social-icons-container">
+                        <a href="#" class="social-icon github"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-icon youtube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-icon discord"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome Back</h2>
+                <button class="close-btn" onclick="closeModal('loginModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn-primary btn-full">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+                </button>
+            </form>
+            <div class="auth-switch">
+                <p>Don't have an account? <a href="#" onclick="switchModal('loginModal', 'signupModal')">Sign up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join StudyGig</h2>
+                <button class="close-btn" onclick="closeModal('signupModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="auth-form" id="signupForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="university">University</label>
+                    <input type="text" id="university" required>
+                </div>
+                <div class="form-group">
+                    <label for="major">Major/Field of Study</label>
+                    <input type="text" id="major" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="userType">I am a:</label>
+                    <select id="userType" required>
+                        <option value="">Select...</option>
+                        <option value="student">Student (Looking for work)</option>
+                        <option value="employer">Employer (Posting jobs)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="studentId">Student ID (Optional)</label>
+                    <input type="text" id="studentId" placeholder="For verification purposes">
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#" onclick="openTerms()">Terms of Service</a> and <a href="#" onclick="openPrivacy()">Privacy Policy</a>
+                    </label>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="verifyStudent">
+                        <span class="checkmark"></span>
+                        I verify that I am currently enrolled as a student
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary btn-full">
+                    <i class="fas fa-user-plus"></i>
+                    Create Account
+                </button>
+            </form>
+            <div class="auth-switch">
+                <p>Already have an account? <a href="#" onclick="switchModal('signupModal', 'loginModal')">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Job Modal -->
+    <div id="postJobModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Post a New Job</h2>
+                <button class="close-btn" onclick="closeModal('postJobModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="job-form" id="postJobForm">
+                <div class="form-group">
+                    <label for="jobTitle">Job Title</label>
+                    <input type="text" id="jobTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="jobCategory">Category</label>
+                    <select id="jobCategory" required>
+                        <option value="">Select Category...</option>
+                        <option value="development">Development</option>
+                        <option value="design">Design</option>
+                        <option value="writing">Writing</option>
+                        <option value="tutoring">Tutoring</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="jobDescription">Description</label>
+                    <textarea id="jobDescription" rows="4" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobBudget">Budget (₹)</label>
+                        <input type="number" id="jobBudget" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobDeadline">Deadline</label>
+                        <input type="date" id="jobDeadline" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="jobSkills">Required Skills (comma separated)</label>
+                    <input type="text" id="jobSkills" placeholder="e.g., JavaScript, React, Node.js">
+                </div>
+                <button type="submit" class="btn-primary btn-full">
+                    <i class="fas fa-briefcase"></i>
+                    Post Job
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Job Details Modal -->
+    <div id="jobDetailsModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="jobDetailsTitle">Job Details</h2>
+                <button class="close-btn" onclick="closeModal('jobDetailsModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="job-details-content" id="jobDetailsContent">
+                <!-- Job details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Complete Your Profile</h2>
+                <button class="close-btn" onclick="closeModal('profileModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="profile-form" id="profileForm">
+                <div class="form-group">
+                    <label for="profilePicture">Profile Picture</label>
+                    <input type="file" id="profilePicture" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label for="bio">Bio</label>
+                    <textarea id="bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="skills">Skills (comma separated)</label>
+                    <input type="text" id="skills" placeholder="e.g., JavaScript, Python, Design">
+                </div>
+                <div class="form-group">
+                    <label for="portfolio">Portfolio URL</label>
+                    <input type="url" id="portfolio" placeholder="https://yourportfolio.com">
+                </div>
+                <div class="form-group">
+                    <label for="hourlyRate">Hourly Rate (₹)</label>
+                    <input type="number" id="hourlyRate" min="5" placeholder="25">
+                </div>
+                <div class="form-group">
+                    <label for="availability">Availability</label>
+                    <select id="availability">
+                        <option value="full-time">Full-time (40+ hours/week)</option>
+                        <option value="part-time">Part-time (20-40 hours/week)</option>
+                        <option value="freelance">Freelance (10-20 hours/week)</option>
+                        <option value="weekends">Weekends only</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary btn-full">
+                    <i class="fas fa-save"></i>
+                    Save Profile
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Secure Payment</h2>
+                <div class="security-badges">
+                    <span class="security-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        SSL Secured
+                    </span>
+                    <span class="security-badge">
+                        <i class="fas fa-lock"></i>
+                        256-bit Encryption
+                    </span>
+                </div>
+                <button class="close-btn" onclick="closeModal('paymentModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="paymentContent">
+                <!-- Payment content will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Modal -->
+    <div id="applicationModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Apply for Job</h2>
+                <button class="close-btn" onclick="closeModal('applicationModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="application-form" id="applicationForm">
+                <div class="form-group">
+                    <label for="coverLetter">Cover Letter</label>
+                    <textarea id="coverLetter" rows="5" required placeholder="Explain why you're the perfect fit for this job..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="proposedRate">Proposed Rate (₹)</label>
+                    <input type="number" id="proposedRate" min="1" required placeholder="Your proposed rate for this job">
+                </div>
+                <div class="form-group">
+                    <label for="estimatedTime">Estimated Completion Time</label>
+                    <select id="estimatedTime" required>
+                        <option value="">Select timeframe...</option>
+                        <option value="1-3 days">1-3 days</option>
+                        <option value="1 week">1 week</option>
+                        <option value="2 weeks">2 weeks</option>
+                        <option value="1 month">1 month</option>
+                        <option value="2+ months">2+ months</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="portfolio">Relevant Portfolio Links</label>
+                    <textarea id="portfolioLinks" rows="3" placeholder="Share links to relevant work samples..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary btn-full">
+                    <i class="fas fa-paper-plane"></i>
+                    Submit Application
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chat Modal -->
+    <div id="chatModal" class="modal">
+        <div class="modal-content modal-chat">
+            <div class="modal-header">
+                <h2>Secure Chat</h2>
+                <div class="encryption-indicator">
+                    <i class="fas fa-lock"></i>
+                    <span>End-to-End Encrypted</span>
+                </div>
+                <button class="close-btn" onclick="closeModal('chatModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be populated here -->
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="messageInput" placeholder="Type your message...">
+                    <button class="send-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
