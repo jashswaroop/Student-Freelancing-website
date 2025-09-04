@@ -1,6 +1,6 @@
-# StudyGig - Student Freelance Platform
+# StudyGig - Student Freelance & Social Networking Platform
 
-A modern, feature-rich freelance platform exclusively designed for students to earn money through various gigs and projects.
+A modern, feature-rich platform exclusively designed for students to earn money through various gigs and projects, showcase their work, and build professional connections.
 
 ## 🌟 Features
 
@@ -10,6 +10,9 @@ A modern, feature-rich freelance platform exclusively designed for students to e
 - **Advanced Search & Filtering**: Find jobs by category, budget, location, and skills
 - **Real-time Applications**: Instant job application system with status tracking
 - **User Profiles**: Comprehensive student and employer profiles
+- **Project Showcase**: Share and discover student projects with media uploads
+- **Social Networking**: Follow other users, like and comment on projects
+- **Activity Feed**: Personalized feed with projects from followed users and institution
 
 ### Security & Communication
 - **End-to-End Encryption**: Secure messaging between employers and workers
